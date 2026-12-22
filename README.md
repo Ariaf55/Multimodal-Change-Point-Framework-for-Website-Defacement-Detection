@@ -33,7 +33,7 @@ python warmup_sensitivity.py      # ~8 min  -> results/table_5_3_warmup.csv, fig
 ## Files
 | File | Role |
 |---|---|
-| `config.py` | all parameters (THESIS vs ASSUMED marked) |
+| `config.py` | all parameters (marked DESIGN, DEFAULT or TUNED, see thesis Section 3.6) |
 | `generate_data.py` | synthetic benchmark S1–S4 + controls |
 | `detectors.py` | CUSUM, ADWIN (River), PELT (ruptures, RBF), Kernel-MMD, k-of-4 |
 | `evaluation.py` | matching protocol, precision/recall/F1/FAR per 1000/mean delay |
@@ -43,13 +43,18 @@ python warmup_sensitivity.py      # ~8 min  -> results/table_5_3_warmup.csv, fig
 | `results/` | outputs of the full-size run |
 | `docs/` | edited thesis draft and Figure 4.1 |
 
-## ⚠ Read before citing any number
-The original experiment scripts were **not available** when this project was assembled. It is a
-re-implementation built from the thesis text. Values the thesis itself says must be verified
-(series length, change-point position, noise model, seed rule, Kernel-MMD window/bandwidth/threshold,
-agreement window, matching tolerance) are **assumed defaults** in `config.py`, and detector
-thresholds were tuned on a separate dev seed (9999). Therefore **the numbers in `results/` do not
-reproduce Tables 5.1–5.3 of the thesis** and must not be pasted into it as if they did.
-To reproduce Chapter 5 exactly, put the verified values from your original `generate_data.py`,
-`detectors.py` and `run_experiment.py` into `config.py` (or replace those modules).
+## Relation to the thesis
+This code and the settings in `config.py` produced the results reported in Chapter 5 of the
+thesis (Tables 5.1 to 5.4 and Figures 5.1 and 5.2). Running the three scripts above writes the
+files in `results/`, which match those tables and figures (see Table A.3 of the thesis).
+How the values in `config.py` were chosen (thesis Section 3.6 and Appendix B):
+- **DESIGN** – fixed by the research design (benchmark size, six channels, scenario patterns,
+  60-interval S3 transition, 30-observation warm-up, ADWIN with δ = 0.002, k-of-4 with k = 1…4).
+- **DEFAULT** – default values chosen for the synthetic benchmark (series length, change-point
+  position, noise model, seed rule, scenario magnitudes, matching tolerance, Kernel-MMD window,
+  PELT window settings, agreement window).
+- **TUNED** – detector thresholds (CUSUM k and h, PELT penalty, Kernel-MMD threshold) tuned on a
+  separate development seed (9999) of the same generator before the reported run.
+These results differ from those of the earlier implementation reported in the published paper
+(IJAAS, vol. 13, no. 12, 2026); thesis Section 5.2.1 explains the difference.
 No real websites or Zone-H data are used; everything is synthetic.

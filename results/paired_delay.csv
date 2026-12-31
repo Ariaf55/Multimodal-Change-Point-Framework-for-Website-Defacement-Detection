@@ -1,0 +1,5 @@
+Comparison,Events detected by both,Mean delay (first),Mean delay (second)
+3-of-4 vs 4-of-4,44,23.9,73.0
+CUSUM vs 3-of-4,153,6.0,16.1
+CUSUM vs Kernel-MMD,184,8.5,14.6
+2-of-4 vs 3-of-4,153,14.0,16.1

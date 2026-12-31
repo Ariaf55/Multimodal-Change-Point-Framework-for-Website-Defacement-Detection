@@ -1,0 +1,7 @@
+Detector,0,1,2,3,4,5,6
+ADWIN (channel-wise),0,50,76,93,95,96,100
+ADWIN (mean),0,0,0,0,0,31,50
+CUSUM (channel-wise),9,14,13,11,14,6,4
+CUSUM (mean),1,1,1,4,1,2,4
+Kernel-MMD (joint),0,0,0,0,0,0,0
+PELT (mean),0,0,0,0,0,0,0

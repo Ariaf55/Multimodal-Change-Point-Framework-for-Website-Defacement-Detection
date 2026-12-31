@@ -16,7 +16,7 @@ from pipeline import compute_alarms, detector_table, agreement_table, scenario_t
 st.set_page_config(page_title="Defacement Change-Point Detection", layout="wide")
 st.title("Website Defacement Detection — Change-Point Framework")
 st.caption("Synthetic-benchmark implementation of the thesis experiments. "
-           "The settings in config.py are those used for the results in Chapter 5 of the thesis.")
+           "Parameters marked ASSUMED in config.py are defaults, not verified thesis values.")
 
 # ----------------------------------------------------------------- sidebar
 d = Config()
